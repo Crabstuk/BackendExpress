@@ -110,14 +110,35 @@ app.get("/prezenty",(req,res) =>{
 app.post("/prezenty",(req,res) =>{
     const {NameOfGift,SourceOfGift,IsItAGoodGift} = req.body
     console.log(req.body)
-    const sql = `SELECT * FROM Prezenty WHERE ID = 1 LIMIT 1;`
+    const sql = `SELECT * FROM Prezenty WHERE NameOfGift='${NameOfGift}' LIMIT 1;`
     console.log(sql)
        db.all(sql,(err,rows) =>{
         if(err){
             console.log(`idfk also the error's: ${err}`)
         }else{
             console.log(rows)
-            return res.json(rows)   
+            if(rows.length === 0){
+                const sql2 = `INSERT INTO Prezenty (NAMEOFGIFT,SOURCEOFGIFT,ISITAGOODGIFT) VALUES(?,?,?)`
+                db.run(sql2,[NameOfGift,SourceOfGift,IsItAGoodGift],err2=>{
+                    if(err2){
+                        console.log(`ERROR SZCZĘŚĆ BOŻE RATUJ SIĘ KTO MOŻE : ${err2}`)
+                    }else{
+                        res.status(201).json({
+                            message:{
+                                gift:{
+                                    NameOfGift:NameOfGift,
+                                    SourceOfGift:SourceOfGift,
+                                    IsItAGoodGift:IsItAGoodGift,
+                                    Info:"Unsuccessfully failed to fail successfully idk if its spelled right even idk aaaaaaaa."
+                                }
+                            }
+                        })
+                    }
+                })
+            }else{
+                return res.json(rows)  
+            }
+            return "sucessfuly failed(?) idk maybe it exist IDK DUDE"
         }
     })
 })
