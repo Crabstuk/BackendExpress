@@ -86,7 +86,7 @@ app.get("/prezenty",(req,res) =>{
     })
 })
 
-app.post("/prezenty",(req,res) =>{
+/*app.post("/prezenty",(req,res) =>{
     const {NameOfGift,SourceOfGift,IsItAGoodGift} = req.body
     const sql = "INSERT INTO Prezenty (NAMEOFGIFT,SOURCEOFGIFT,ISITAGOODGIFT) VALUES(?,?,?)"
     db.run(sql,[NameOfGift,SourceOfGift,IsItAGoodGift],err=>{
@@ -105,9 +105,25 @@ app.post("/prezenty",(req,res) =>{
             })
         }
     })
+})*/
+
+app.post("/prezenty",(req,res) =>{
+    const {NameOfGift,SourceOfGift,IsItAGoodGift} = req.body
+    console.log(req.body)
+    const sql = `SELECT * FROM Prezenty WHERE ID = 1 LIMIT 1;`
+    console.log(sql)
+       db.all(sql,(err,rows) =>{
+        if(err){
+            console.log(`idfk also the error's: ${err}`)
+        }else{
+            console.log(rows)
+            return res.json(rows)   
+        }
+    })
 })
 
 const port = 3000;
 app.listen(port,()=>{
     console.log("yupiii start server idfk cos");
 });
+// cute cat hehe
