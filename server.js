@@ -109,19 +109,20 @@ app.get("/prezenty",(req,res) =>{
 
 app.post("/prezenty",(req,res) =>{
     const {NameOfGift,SourceOfGift,IsItAGoodGift} = req.body
-    console.log(req.body)
+    if(SourceOfGift == "" || SourceOfGift == null || NameOfGift == "" || NameOfGift == null || IsItAGoodGift == "" || IsItAGoodGift == null)
+    {
+        res.status(400).json({
+            info:'DO NOT GIVE ME AN EMPTY THING YA BUNCHHEAD '
+        })
+    }
     const sql = `SELECT * FROM Prezenty WHERE NameOfGift='${NameOfGift}' LIMIT 1;`
-    console.log(sql)
        db.all(sql,(err,rows) =>{
         if(err){
-            console.log(`idfk also the error's: ${err}`)
         }else{
-            console.log(rows)
             if(rows.length === 0){
                 const sql2 = `INSERT INTO Prezenty (NAMEOFGIFT,SOURCEOFGIFT,ISITAGOODGIFT) VALUES(?,?,?)`
                 db.run(sql2,[NameOfGift,SourceOfGift,IsItAGoodGift],err2=>{
                     if(err2){
-                        console.log(`ERROR SZCZĘŚĆ BOŻE RATUJ SIĘ KTO MOŻE : ${err2}`)
                     }else{
                         res.status(201).json({
                             message:{
